@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Office ID Card</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen">
+
+  <div class="overlay"></div>
+
+  <div class="container mx-auto px-5 py-10 relative z-10">
+
+    <div class="text-center mb-10">
+      <h1 class="text-5xl font-bold text-white tracking-widest title-gradient">
+        OFFICE ID CARD
+      </h1>
+      <p class="text-gray-300 mt-3">
+         Pembuatan ID Card Karyawan Modern
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10 items-start">
+
+      <div class="glass-card p-8 rounded-3xl">
+
+        <h2 class="text-2xl font-bold text-white mb-6">
+          Input Data Karyawan
+        </h2>
+
+        <form id="idForm" class="space-y-5">
+
+          <div>
+            <label class="label-style">Nama Lengkap</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Masukkan nama"
+              class="input-style"
+            >
+          </div>
+
+          <div>
+            <label class="label-style">Jabatan</label>
+            <input
+              type="text"
+              id="position"
+              placeholder="Contoh: UI Designer"
+              class="input-style"
+            >
+          </div>
+
+          <div>
+            <label class="label-style">Divisi</label>
+            <input
+              type="text"
+              id="division"
+              placeholder="Contoh: Creative Team"
+              class="input-style"
+            >
+          </div>
+
+          <div>
+            <label class="label-style">ID Karyawan</label>
+            <input
+              type="text"
+              id="employeeId"
+              placeholder="EMP-2026"
+              class="input-style"
+            >
+          </div>
+
+          <div>
+            <label class="label-style">Nomor Telepon</label>
+            <input
+              type="text"
+              id="phone"
+              placeholder="+62xxxxxxxx"
+              class="input-style"
+            >
+          </div>
+
+          <div>
+            <label class="label-style">Upload Foto</label>
+            <input
+              type="file"
+              id="photo"
+              accept="image/*"
+              class="file-style"
+            >
+          </div>
+
+          <button
+            type="button"
+            id="downloadBtn"
+            class="w-full py-4 rounded-xl font-semibold text-lg button-modern"
+          >
+            Download ID Card
+          </button>
+
+        </form>
+      </div>
+
+      <div class="flex justify-center">
+
+        <div
+          id="idCard"
+          class="card-modern relative overflow-hidden"
+        >
+
+          <div class="circle-one"></div>
+          <div class="circle-two"></div>
+
+          <div class="flex justify-between items-center mb-6 relative z-10">
+            <div>
+              <h2 class="text-3xl font-black tracking-widest text-white">
+                NOVA TECH
+              </h2>
+              <p class="text-cyan-300 text-sm tracking-[4px]">
+                CORPORATION
+              </p>
+            </div>
+
+            <div class="text-right">
+              <p class="text-gray-300 text-xs">EMPLOYEE CARD</p>
+              <h3
+                id="cardEmployeeId"
+                class="text-xl font-bold text-white"
+              >
+                EMP-0000
+              </h3>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-5 relative z-10">
+
+            <div class="photo-box">
+              <img
+                id="previewPhoto"
+                src="https://i.ibb.co/2kR5zqX/user.png"
+                alt="photo"
+                class="w-full h-full object-cover"
+              >
+            </div>
+
+            <div class="flex-1">
+
+              <h2
+                id="cardName"
+                class="text-2xl font-bold text-white"
+              >
+                Nama Karyawan
+              </h2>
+
+              <p
+                id="cardPosition"
+                class="text-cyan-300 font-medium mt-1"
+              >
+                Jabatan
+              </p>
+
+              <div class="mt-5 space-y-2 text-sm text-gray-300">
+
+                <p>
+                  <span class="text-white font-semibold">
+                    Divisi :
+                  </span>
+                  <span id="cardDivision">
+                    Creative Team
+                  </span>
+                </p>
+
+                <p>
+                  <span class="text-white font-semibold">
+                    Phone :
+                  </span>
+                  <span id="cardPhone">
+                    +62xxxxxxxx
+                  </span>
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="absolute bottom-0 left-0 w-full">
+
+            <div class="footer-gradient px-8 py-4 flex justify-between items-center">
+
+              <div>
+                <p class="text-xs text-white tracking-widest">
+                  ACCESS LEVEL
+                </p>
+                <h3 class="font-bold text-white">
+                  FULL STAFF
+                </h3>
+              </div>
+
+              <div class="barcode"></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
